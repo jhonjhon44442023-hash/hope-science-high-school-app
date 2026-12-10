@@ -1,4 +1,5 @@
-name: Build APK
+name: Build Android APK
+
 on:
   push:
     branches: [ main ]
@@ -7,15 +8,17 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
-          channel: 'stable'
+          flutter-version: '3.27.0'
       - run: flutter create --platforms=android .
       - run: flutter pub get
-      - run: flutter build apk --release --split-per-abi
+      - run: flutter pub run flutter_launcher_icons:generate
+      - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
-          name: hope-school-apk
-          path: build/app/outputs/flutter-apk/
+          name: app-release
+          path: build/app/outputs/flutter-apk/app-release.apk
